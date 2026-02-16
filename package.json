@@ -1,5 +1,6 @@
 {
   "name": "popular-planet",
+  "packageManager": "pnpm@10.18.3",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -8,10 +9,16 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "repro:fail": "pnpm build && wrangler deploy --config wrangler.fail.jsonc --dry-run",
+    "repro:pass": "pnpm build && wrangler deploy --config wrangler.pass.jsonc --dry-run",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.0.0-beta.6"
+    "@astrojs/cloudflare": "13.0.0-beta.7",
+    "astro": "6.0.0-beta.11"
+  },
+  "devDependencies": {
+    "wrangler": "4.65.0"
   }
 }

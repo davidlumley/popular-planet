@@ -1,0 +1,42 @@
+
+> popular-planet@0.0.1 repro:pass /Users/davidlumley/workspace/github/davidlumley/popular-planet
+> pnpm build && wrangler deploy --config wrangler.pass.jsonc --dry-run
+
+
+> popular-planet@0.0.1 build /Users/davidlumley/workspace/github/davidlumley/popular-planet
+> astro build
+
+01:57:12 [@astrojs/cloudflare] Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+01:57:13 [types] Generated 1.23s
+01:57:13 [build] output: "static"
+01:57:13 [build] mode: "server"
+01:57:13 [build] directory: /Users/davidlumley/workspace/github/davidlumley/popular-planet/dist/
+01:57:13 [build] adapter: @astrojs/cloudflare
+01:57:13 [build] Collecting build info...
+01:57:13 [build] ✓ Completed in 1.24s.
+01:57:13 [build] Building server entrypoints...
+01:57:14 [vite] ✓ built in 745ms
+01:57:14 [vite] ✓ built in 727ms
+01:57:14 [vite] ✓ built in 8ms
+Default inspector port 9229 not available, using 9230 instead
+
+
+ prerendering static routes 
+01:57:15   ├─ /index.htmlPOST /__astro_static_paths 200 OK (6ms)
+POST /__astro_prerender 200 OK (4ms)
+ (+13ms) 
+01:57:15 ✓ Completed in 459ms.
+
+01:57:15 [build] Rearranging server assets...
+01:57:15 [build] ✓ Completed in 1.99s.
+01:57:15 [build] Server built in 3.23s
+01:57:15 [build] Complete!
+
+ ⛅️ wrangler 4.65.0
+───────────────────
+Total Upload: 417.89 KiB / gzip: 102.24 KiB
+Your Worker has access to the following bindings:
+Binding            Resource      
+env.ASSETS         Assets        
+
+--dry-run: exiting now.

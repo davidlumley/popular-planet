@@ -1,0 +1,9 @@
+{
+  "name": "astro-v6-beta-main-pass-repro",
+  "main": "./dist/_worker.js/entry.mjs",
+  "compatibility_date": "2026-02-16",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client"
+  }
+}

@@ -1,0 +1,58 @@
+name: Astro Cloudflare main repro
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.18.3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Run failing repro and capture log
+        run: |
+          mkdir -p logs
+          set +e
+          pnpm repro:fail > logs/fail.txt 2>&1
+          echo $? > logs/fail.exit
+          set -e
+
+      - name: Assert failing repro has expected error
+        run: |
+          grep -q 'The entry-point file at "@astrojs/cloudflare/entrypoints/server" was not found.' logs/fail.txt
+
+      - name: Run passing repro and capture log
+        run: |
+          pnpm repro:pass > logs/pass.txt 2>&1
+
+      - name: Assert passing repro succeeded
+        run: |
+          grep -q 'Total Upload:' logs/pass.txt
+          grep -q 'Your Worker has access to the following bindings:' logs/pass.txt
+          grep -q -- '--dry-run: exiting now.' logs/pass.txt
+
+      - name: Upload logs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: repro-logs
+          path: logs/*.txt

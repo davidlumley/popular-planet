@@ -1,0 +1,5 @@
+{
+  "name": "astro-v6-beta-main-fail-repro",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-02-16"
+}

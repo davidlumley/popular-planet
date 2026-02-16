@@ -1,0 +1,49 @@
+
+> popular-planet@0.0.1 repro:fail /Users/davidlumley/workspace/github/davidlumley/popular-planet
+> pnpm build && wrangler deploy --config wrangler.fail.jsonc --dry-run
+
+
+> popular-planet@0.0.1 build /Users/davidlumley/workspace/github/davidlumley/popular-planet
+> astro build
+
+01:56:54 [@astrojs/cloudflare] Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+01:56:57 [vite] ✨ new dependencies optimized: astro/app/entrypoint/dev
+01:56:57 [vite] ✨ optimized dependencies changed. reloading
+01:56:57 [vite] [vite] program reload
+01:56:58 [types] Generated 4.45s
+01:56:58 [build] output: "static"
+01:56:58 [build] mode: "server"
+01:56:58 [build] directory: /Users/davidlumley/workspace/github/davidlumley/popular-planet/dist/
+01:56:58 [build] adapter: @astrojs/cloudflare
+01:56:58 [build] Collecting build info...
+01:56:58 [build] ✓ Completed in 4.46s.
+01:56:58 [build] Building server entrypoints...
+01:56:59 [vite] ✓ built in 937ms
+01:57:00 [vite] ✓ built in 648ms
+01:57:00 [vite] ✓ built in 7ms
+Default inspector port 9229 not available, using 9230 instead
+
+
+ prerendering static routes 
+01:57:00   ├─ /index.htmlPOST /__astro_static_paths 200 OK (4ms)
+POST /__astro_prerender 200 OK (5ms)
+ (+13ms) 
+01:57:00 ✓ Completed in 411ms.
+
+01:57:00 [build] Rearranging server assets...
+01:57:00 [build] ✓ Completed in 2.05s.
+01:57:00 [build] Server built in 6.52s
+01:57:00 [build] Complete!
+
+ ⛅️ wrangler 4.65.0
+───────────────────
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mThe entry-point file at "@astrojs/cloudflare/entrypoints/server" was not found.[0m
+
+  
+  This might mean that your entry-point file needs to be generated (which is the general case when a framework is being used).
+  If that's the case please run your project's build command and try again.
+
+
+🪵  Logs were written to "/Users/davidlumley/Library/Preferences/.wrangler/logs/wrangler-2026-02-16_09-57-01_212.log"
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,46 +1,59 @@
-# Astro Starter Kit: Basics
+# Astro v6 Beta + Wrangler `main` Repro
 
-```sh
-pnpm create astro@latest -- --template basics
+Minimal repro showing that `wrangler deploy` fails when `main` is set to the Astro v6 beta guide value, and succeeds when set to Astro's built worker output.
+
+## Environment
+
+- `node -v`: `v24.13.0`
+- `pnpm -v`: `10.18.3`
+- `wrangler -v`: `4.65.0`
+
+Pinned package versions:
+
+- `astro@6.0.0-beta.11`
+- `@astrojs/cloudflare@13.0.0-beta.7`
+- `wrangler@4.65.0`
+
+## Repro Commands
+
+Run from repo root:
+
+```bash
+pnpm install --no-frozen-lockfile
+pnpm repro:fail > logs/fail.txt 2>&1
+pnpm repro:pass > logs/pass.txt 2>&1
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Scripts:
 
-## 🚀 Project Structure
+- `pnpm repro:fail` -> `pnpm build && wrangler deploy --config wrangler.fail.jsonc --dry-run`
+- `pnpm repro:pass` -> `pnpm build && wrangler deploy --config wrangler.pass.jsonc --dry-run`
 
-Inside of your Astro project, you'll see the following folders and files:
+## Failing vs Passing `main`
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+| Case | `main` value | Result |
+| :--- | :--- | :--- |
+| Failing config (`wrangler.fail.jsonc`) | `@astrojs/cloudflare/entrypoints/server` | Fails with missing entrypoint |
+| Passing config (`wrangler.pass.jsonc`) | `./dist/_worker.js/entry.mjs` | Succeeds in `--dry-run` |
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Expected vs Actual
 
-## 🧞 Commands
+Expected:
 
-All commands are run from the root of the project, from a terminal:
+1. `repro:fail` should fail with entrypoint not found.
+2. `repro:pass` should succeed in dry-run and print upload + bindings.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+Actual:
 
-## 👀 Want to learn more?
+1. `repro:fail` fails with:
+   - `The entry-point file at "@astrojs/cloudflare/entrypoints/server" was not found.`
+2. `repro:pass` succeeds and prints:
+   - `Total Upload: ...`
+   - `Your Worker has access to the following bindings:`
+   - `env.ASSETS`
+   - `--dry-run: exiting now.`
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Full output is captured in:
+
+- `logs/fail.txt`
+- `logs/pass.txt`
